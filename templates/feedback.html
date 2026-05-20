@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Обратная связь{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+    <h2>✉️ Обратная связь</h2>
+
+    {% if session.feedback_sent %}
+        <div style="background: #d4edda; padding: 15px; border-radius: 8px; text-align: center;">
+            ✅ Спасибо за ваше сообщение!
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('index') }}" style="color: #667eea;">← Вернуться на главную</a>
+        </div>
+        {% set _ = session.pop('feedback_sent', None) %}
+    {% else %}
+        <form method="POST" action="{{ url_for('feedback') }}">
+            <div style="margin-bottom: 15px;">
+                <label>Ваше имя:</label>
+                <input type="text" name="name" value="{{ session.username or '' }}"
+                       style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Email:</label>
+                <input type="email" name="email" required
+                       style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Сообщение:</label>
+                <textarea name="message" rows="5" required
+                          style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px;"></textarea>
+            </div>
+            <button type="submit" style="width: 100%; padding: 12px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer;">
+                Отправить
+            </button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

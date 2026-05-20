@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="container">
+    {% if session.username %}
+        <div style="background: #d4edda; padding: 20px; border-radius: 15px; margin-bottom: 30px; text-align: center;">
+            <h2>✨ Добро пожаловать, {{ session.username }}! ✨</h2>
+            <p>Рады снова видеть вас в GameShop!</p>
+            {% if session.visit_count %}
+                <p>📊 Вы посетили наш сайт {{ session.visit_count }} раз(а)</p>
+                <p>🕐 Последний визит: {{ session.last_visit }}</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <div style="background: #e8ecf1; padding: 20px; border-radius: 15px; margin-bottom: 30px; text-align: center;">
+            <p>👋 <a href="{{ url_for('login') }}">Войдите</a> или <a href="{{ url_for('register') }}">зарегистрируйтесь</a>, чтобы получить доступ ко всем возможностям!</p>
+        </div>
+    {% endif %}
+
+    <div style="text-align: center; padding: 40px; background: white; border-radius: 20px;">
+        <h2>🔥 Популярные игры этой недели</h2>
+        <p>Перейдите в раздел <a href="{{ url_for('games') }}">Игры</a>, чтобы посмотреть каталог</p>
+    </div>
+</div>
+{% endblock %}

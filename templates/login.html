@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center;">🔐 Вход на сайт</h2>
+
+    <form method="POST" action="{{ url_for('login') }}">
+        <div style="margin-bottom: 15px;">
+            <label>Имя пользователя:</label>
+            <input type="text" name="username" required
+                   style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+        <div style="margin-bottom: 15px;">
+            <label>Пароль:</label>
+            <input type="password" name="password" required
+                   style="width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px;">
+        </div>
+        <button type="submit" style="width: 100%; padding: 14px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px;">
+            Войти
+        </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px;">
+        <a href="/forgot_password" style="color: #999;">Забыли пароль?</a>
+    </p>
+
+    <p style="text-align: center; margin-top: 10px;">
+        Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+    </p>
+</div>
+{% endblock %}

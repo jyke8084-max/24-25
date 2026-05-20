@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto; padding: 40px 20px;">
+    <div style="background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+        <h2 style="text-align: center; margin-bottom: 25px;">✏️ Редактирование профиля</h2>
+
+        <form method="POST" action="/edit_profile">
+            <!-- Имя пользователя -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Имя пользователя:</label>
+                <input type="text" name="username" value="{{ user.username }}" required
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                <small style="color: #666;">Можно изменить, но учтите — имя должно быть уникальным</small>
+            </div>
+
+            <!-- Email -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Email:</label>
+                <input type="email" name="email" value="{{ user.email }}" required
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+            </div>
+
+            <!-- О себе -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">О себе:</label>
+                <textarea name="bio" rows="5" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">{{ user.bio or '' }}</textarea>
+                <small style="color: #666;">Расскажите немного о себе</small>
+            </div>
+
+            <!-- Новый пароль -->
+            <div style="margin-bottom: 25px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 600;">Новый пароль (оставьте пустым, если не хотите менять):</label>
+                <input type="password" name="new_password" placeholder="Новый пароль"
+                       style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                <small style="color: #666;">Минимум 4 символа</small>
+            </div>
+
+            <!-- Кнопки -->
+            <div style="display: flex; gap: 15px;">
+                <button type="submit" style="flex: 1; padding: 14px; background: #667eea; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer;">
+                    💾 Сохранить изменения
+                </button>
+                <a href="/profile" style="flex: 1; text-align: center; padding: 14px; background: #95a5a6; color: white; text-decoration: none; border-radius: 8px;">
+                    ❌ Отмена
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

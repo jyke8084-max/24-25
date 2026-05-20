@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GameShop - {% block title %}Магазин компьютерных игр{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='www.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <h1>🎮 GameShop</h1>
+            <p>Магазин компьютерных игр</p>
+        </div>
+        <div class="nav-and-cart">
+            <nav id="mainNav">
+                <a href="{{ url_for('index') }}" class="nav-link">Главная</a>
+                <a href="{{ url_for('games') }}" class="nav-link">Игры</a>
+                <a href="{{ url_for('feedback') }}" class="nav-link">Обратная связь</a>
+
+                {% if session.username %}
+                    <a href="{{ url_for('profile') }}" class="nav-link">👤 Мой профиль</a>
+                    <span class="user-badge">{{ session.username }}</span>
+                    <a href="{{ url_for('logout') }}" class="nav-link">🚪 Выйти</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="nav-link">🔐 Вход</a>
+                    <a href="{{ url_for('register') }}" class="nav-link">📝 Регистрация</a>
+                {% endif %}
+            </nav>
+            <div class="cart-icon" id="openCartBtn">
+                🛒 Корзина <span id="cartCount" class="cart-badge">0</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="container" style="text-align: center;">
+        <p>GameShop — лучшие цифровые развлечения</p>
+        {% if session.visit_count %}
+            <p>👁️ Вы посетили сайт {{ session.visit_count }} раз(а)</p>
+            <p>🕐 Последний визит: {{ session.last_visit }}</p>
+        {% endif %}
+    </div>
+</footer>
+
+<!-- Модальное окно корзины -->
+<div id="cartModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3>🛒 Моя корзина</h3>
+            <span class="close-modal" id="closeModalBtn">&times;</span>
+        </div>
+        <div class="modal-body" id="cartModalBody"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='www.js') }}"></script>
+<script>
+    // Глобальная переменная для текущего пользователя (из Flask сессии)
+    window.currentUser = {{ session.get('username') or None|tojson }};
+    console.log("Текущий пользователь:", window.currentUser);
+</script>
+
+<style>
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(5px);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal-container {
+        background: white;
+        border-radius: 20px;
+        max-width: 450px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        padding: 20px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 20px 20px 0 0;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .close-modal {
+        cursor: pointer;
+        font-size: 28px;
+    }
+
+    .cart-badge {
+        background: #e74c3c;
+        border-radius: 50%;
+        padding: 2px 8px;
+        margin-left: 5px;
+        font-size: 12px;
+    }
+
+    .user-badge {
+        background: rgba(255,255,255,0.2);
+        padding: 8px 15px;
+        border-radius: 25px;
+    }
+
+    footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 30px;
+        margin-top: 40px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,446 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    background: rgba(44, 62, 80, 0.85);
+    backdrop-filter: blur(12px);
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.logo h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, #fff, #f0f0f0);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.logo p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.nav-and-cart {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-link, .cart-icon, .user-badge {
+    border-radius: 40px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.nav-link {
+    cursor: pointer;
+    padding: 10px 22px;
+    font-weight: 500;
+    font-size: 14px;
+    color: white;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    background: rgba(255, 255, 255, 0.12);
+    display: inline-block;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Активное меню — подсветка */
+.nav-link.active-nav {
+    background: rgba(255, 255, 255, 0.45);
+    color: #2c3e50;
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(255,255,240,0.5);
+    border-bottom: 2px solid #ffd966;
+}
+
+.cart-icon {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 22px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-weight: 500;
+    color: white;
+}
+
+.cart-icon:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.cart-badge {
+    background: #e74c3c;
+    border-radius: 50%;
+    padding: 2px 8px;
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+.user-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 8px 18px;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   MAIN & PAGES
+========================= */
+main {
+    min-height: calc(100vh - 200px);
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+.page {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+.page.active-page {
+    display: block;
+}
+h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: white;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Фильтры */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+.filter-btn {
+    background: rgba(255,255,240,0.2);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 40px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+}
+.filter-btn.active-filter {
+    background: #f39c12;
+    color: #2c3e50;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.filter-btn:hover {
+    background: #ffb347;
+    transform: scale(1.02);
+}
+
+/* Сетка игр */
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 28px;
+}
+.game-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s;
+    opacity: 0;
+    transform: scale(0.95);
+    animation: cardPop 0.3s forwards;
+}
+@keyframes cardPop {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.game-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+.game-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #2c3e50;
+}
+.game-info {
+    padding: 18px;
+}
+.game-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+.game-price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #e74c3c;
+    margin: 12px 0;
+}
+.btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    transition: 0.2s;
+}
+.btn-success {
+    background: linear-gradient(135deg, #27ae60, #1e8449);
+}
+.load-more-btn {
+    display: block;
+    margin: 40px auto 0;
+    width: 220px;
+    background: #ff9800;
+    padding: 14px;
+    font-size: 1rem;
+}
+
+/* Аккордеон (FAQ) */
+.accordion-section {
+    margin-top: 50px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    padding: 20px;
+}
+.accordion-item {
+    background: white;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.accordion-header {
+    background: #f8f9fa;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #2c3e50;
+    transition: 0.2s;
+    display: flex;
+    justify-content: space-between;
+}
+.accordion-header:hover {
+    background: #e9ecef;
+}
+.accordion-icon {
+    font-size: 1.3rem;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0 20px;
+    background: #fff;
+}
+.accordion-content.show {
+    max-height: 200px;
+    padding: 15px 20px;
+}
+.accordion-content p {
+    margin: 0;
+    color: #4a5568;
+}
+
+/* Модальное окно */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+.modal-container {
+    background: white;
+    max-width: 450px;
+    width: 90%;
+    border-radius: 24px;
+    animation: slideDown 0.3s;
+    overflow: hidden;
+}
+.auth-modal {
+    max-width: 450px;
+}
+.modal-header {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+.close-modal {
+    font-size: 28px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s;
+}
+.close-modal:hover {
+    transform: rotate(90deg);
+}
+.modal-body {
+    padding: 24px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Формы авторизации в модалке */
+.auth-form {
+    display: none;
+}
+.auth-form.active-auth-form {
+    display: block;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+.auth-switch a {
+    color: #667eea;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+}
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* Формы, отзывы */
+.reviews-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    margin-top: 30px;
+}
+.review-card {
+    background: rgba(255,255,240,0.95);
+    border-radius: 14px;
+    padding: 18px;
+}
+.form-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+}
+@keyframes slideDown {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+@media (max-width: 700px) {
+    .header-container { flex-direction: column; }
+}
+.info-message {
+    margin-top: 20px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 15px;
+}
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 8px;
+}
